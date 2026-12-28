@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6e2c9">
+  <meta name="description" content="КотоКоробка — уютная 3D-головоломка: расставь всех разных котов по коробкам. 36 уровней, 6 коробок и 282 кота!">
+  <title>КотоКоробка — 3D-головоломка с котами</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23f27a2e'/%3E%3Cg fill='%23fff7ea'%3E%3Cellipse cx='32' cy='41' rx='15' ry='12'/%3E%3Cellipse cx='14' cy='27' rx='6' ry='8' transform='rotate(-25 14 27)'/%3E%3Cellipse cx='26' cy='17' rx='6' ry='8'/%3E%3Cellipse cx='39' cy='17' rx='6' ry='8'/%3E%3Cellipse cx='50' cy='27' rx='6' ry='8' transform='rotate(25 50 27)'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+  <!-- SVG-иконки -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 4.5A5.6 5.6 0 0 0 8.2 17h2.6v3.7H8.5a1 1 0 0 0 0 2h7a1 1 0 0 0 0-2h-2.3V17h2.6A5.6 5.6 0 0 0 17 6.5 5 5 0 0 0 12 2Z"/><path d="m8 10 4 3 4-4m-4 4v4" fill="none" stroke="#fff4d7" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-house" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9h-2v9a2 2 0 0 1-2 2h-4v-8h-4v8H6a2 2 0 0 1-2-2v-9Z"/></symbol>
+      <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="5.6" cy="10.6" r="2.2"/><circle cx="9.6" cy="6.2" r="2.2"/><circle cx="14.4" cy="6.2" r="2.2"/><circle cx="18.4" cy="10.6" r="2.2"/><path d="M12 11.3c-3 0-6.1 2.6-6.1 5.6 0 2.1 1.7 3.3 3.6 3.3 1.1 0 1.7-.5 2.5-.5s1.4.5 2.5.5c1.9 0 3.6-1.2 3.6-3.3 0-3-3.1-5.6-6.1-5.6z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.2 5.3c0-.8.9-1.3 1.6-.9l9.2 6.7c.6.4.6 1.3 0 1.8l-9.2 6.7c-.7.4-1.6-.1-1.6-.9V5.3z"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20.2 12a8.2 8.2 0 1 1-2.5-5.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.5 3.8v5.1h-5.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h9.5a6.5 6.5 0 0 1 6.5 6.5V19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.2 18h5.6M10.2 21h3.6M12 3a6.2 6.2 0 0 0-4 11c.8.6 1.2 1.4 1.4 2.2h5.2c.2-.8.6-1.6 1.4-2.2A6.2 6.2 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.8l5 4V5.2l-5 4H4z" fill="currentColor"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.8l5 4V5.2l-5 4H4z" fill="currentColor"/><path d="m16.2 9.4 4.8 5.2m0-5.2-4.8 5.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.4V12l3.2 2.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-moves" viewBox="0 0 24 24"><path d="M8 4.5v15M4.6 8 8 4.5 11.4 8M16 19.5v-15M12.6 16 16 19.5 19.4 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 7.5" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3.8h8v5.4a4 4 0 0 1-8 0V3.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 5.8H4.8v1.6A3.2 3.2 0 0 0 8 10.6M16 5.8h3.2v1.6a3.2 3.2 0 0 1-3.2 3.2M12 13.2v3.6M8.2 20.2h7.6M9.6 16.8h4.8v3.4H9.6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.6"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <canvas id="stage" aria-label="Стол с коробкой и котами"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- ===================== ГЛАВНЫЙ ЭКРАН ===================== -->
+    <section id="home" class="home screen" aria-label="Главный экран">
+      <div class="home__copy" id="homeCopy">
+        <h1 class="logo"><img src="art/title.svg" alt="КотоКоробка" draggable="false"></h1>
+        <div class="home__actions">
+          <button id="btnPlay" class="btn btn--primary btn--xl" type="button">
+            <svg class="ico"><use href="#i-play"/></svg>
+            <span id="btnPlayLabel">Играть</span>
+          </button>
+          <button id="btnLevelsHome" class="btn btn--soft btn--xl" type="button">
+            <svg class="ico"><use href="#i-grid"/></svg>
+            <span>Выбрать уровень</span>
+          </button>
+        </div>
+        <div class="home__progress">
+          <div class="home__progress-head">
+            <span id="homeProgressLabel">Пройдено 0 из 36 уровней</span>
+            <span class="home__stars"><svg class="ico ico--star"><use href="#i-star"/></svg><b id="homeStars">0</b> / 108</span>
+          </div>
+          <div class="progress-bar progress-bar--home"><i id="homeProgressFill"></i></div>
+        </div>
+      </div>
+      <div class="home-tools">
+        <button type="button" class="icon-btn icon-btn--paper js-scenery" title="Перейти в парк" aria-label="Перейти в парк"><svg class="ico"><use href="#i-tree"/></svg></button>
+        <button class="icon-btn icon-btn--paper js-sound" type="button" aria-label="Звук" title="Звук"><svg class="ico"><use href="#i-sound"/></svg></button>
+        <button class="icon-btn icon-btn--paper" id="homeHelp" type="button" title="Как играть" aria-label="Как играть">?</button>
+      </div>
+    </section>
+
+    <!-- ======================== ИГРОВОЙ HUD ======================== -->
+    <div id="gameHud" class="hud hidden">
+      <header class="topbar" id="topbar">
+        <button class="icon-btn icon-btn--paper tb-back" id="btnBack" type="button" aria-label="На главную" title="На главную">
+          <svg class="ico"><use href="#i-arrow-left"/></svg>
+        </button>
+        <button class="level-chip tb-chip" id="btnOpenLevels" type="button" title="К списку уровней">
+          <span class="level-chip__box" id="chipBoxIcon">📦</span>
+          <span class="level-chip__text">
+            <span id="chipChapter">Картонная коробка</span>
+            <strong id="chipLevel">Уровень 1 · Первые лапки</strong>
+          </span>
+        </button>
+        <div class="progress-pill tb-progress" title="Котов уже в коробке">
+          <span class="progress-pill__paw"><svg class="ico"><use href="#i-paw"/></svg></span>
+          <div class="progress-pill__body">
+            <span id="progressText">0 / 4 кота</span>
+            <div class="progress-bar"><i id="progressFill"></i></div>
+          </div>
+        </div>
+        <div class="stat tb-time" title="Время"><svg class="ico"><use href="#i-clock"/></svg><span id="statTime">00:00</span></div>
+        <div class="stat tb-moves" title="Сделано ходов"><svg class="ico"><use href="#i-moves"/></svg><span id="statMoves">0</span></div>
+        <button class="icon-btn icon-btn--paper tb-undo" id="btnUndo" type="button" aria-label="Отменить ход" title="Отменить ход (Z)">
+          <svg class="ico"><use href="#i-undo"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--paper icon-btn--hint tb-hint" id="btnHint" type="button" aria-label="Подсказка" title="Подсказка (H)">
+          <svg class="ico"><use href="#i-bulb"/></svg>
+          <span class="badge-dot" id="hintBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn icon-btn--paper js-scenery tb-scenery" title="Перейти в парк" aria-label="Перейти в парк"><svg class="ico"><use href="#i-tree"/></svg></button>
+        <button class="icon-btn icon-btn--paper icon-btn--dark tb-sound js-sound" type="button" aria-label="Звук" title="Звук">
+          <svg class="ico"><use href="#i-sound"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--paper icon-btn--dark tb-help" id="btnHelp" type="button" aria-label="Как играть" title="Как играть">?</button>
+      </header>
+
+      <div id="coach" class="coach hidden">
+        <svg class="ico"><use href="#i-paw"/></svg>
+        <span><b>Перетащи кота в коробку.</b> Крути: <kbd>R</kbd>, колесо мыши или кнопка «Повернуть».</span>
+      </div>
+
+      <button id="rotateFab" class="rotate-fab hidden" type="button" title="Повернуть кота (R)">
+        <svg class="ico"><use href="#i-rotate"/></svg>
+        <span>Повернуть</span>
+        <kbd>R</kbd>
+      </button>
+
+      <section class="tray" id="tray" aria-label="Котята, которые ждут очереди">
+        <div class="tray__head">
+          <div class="tray__title">
+            <span class="tray__title-icon" id="trayTitleIcon"><svg class="ico"><use href="#i-paw"/></svg></span>
+            <div class="tray__title-text">
+              <strong id="trayTitle">Котята ждут</strong>
+              <span id="traySub">Перетащи кота в коробку или кликни по нему</span>
+            </div>
+          </div>
+          <div class="tray__tools">
+            <span class="tray__counter" id="trayCounter">4</span>
+            <button id="btnRotate" class="btn btn--rotate" type="button" disabled title="Повернуть выбранного кота (R)">
+              <svg class="ico"><use href="#i-rotate"/></svg>
+              <span>Повернуть</span>
+              <kbd>R</kbd>
+            </button>
+          </div>
+        </div>
+        <div class="tray__scroller">
+          <button class="tray-arrow tray-arrow--left" id="trayPrev" type="button" aria-label="Пролистнуть назад"><svg class="ico"><use href="#i-chevron-left"/></svg></button>
+          <div class="tray__cards" id="trayCards"></div>
+          <button class="tray-arrow tray-arrow--right" id="trayNext" type="button" aria-label="Пролистнуть вперёд"><svg class="ico"><use href="#i-chevron-right"/></svg></button>
+          <div class="tray__empty" id="trayEmpty">
+            <span class="tray__empty-emoji">🎉</span>
+            <span>Все коты уже в коробке!</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================= ВЫБОР УРОВНЯ ========================= -->
+    <div id="overlayLevels" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+      <div class="sheet sheet--levels">
+        <header class="sheet__head">
+          <div>
+            <span class="eyebrow eyebrow--ink"><span class="eyebrow__dot"></span>36 уровней · 6 коробок</span>
+            <h2 id="levelsTitle">Выбери коробку</h2>
+          </div>
+          <button class="icon-btn icon-btn--ink sheet__close" id="levelsClose" type="button" aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+        </header>
+        <div class="levels-layout">
+          <nav class="chapter-tabs" id="chapterTabs" aria-label="Коробки"></nav>
+          <section class="levels-panel">
+            <div class="levels-panel__head">
+              <div>
+                <h3 id="chapterName">Картонная коробка</h3>
+                <p id="chapterDesc"></p>
+              </div>
+              <div class="chapter-progress" id="chapterProgress"></div>
+            </div>
+            <div class="levels-grid" id="levelsGrid"></div>
+            <div class="levels-foot">
+              <span class="levels-foot__stars"><svg class="ico ico--star"><use href="#i-star"/></svg> Собрано звёзд: <b id="levelsStars">0</b> из 108</span>
+              <button class="btn btn--soft" id="levelsBack" type="button"><svg class="ico"><use href="#i-arrow-left"/></svg><span>Назад</span></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================= КАК ИГРАТЬ ========================= -->
+    <div id="overlayHelp" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="sheet sheet--help">
+        <button class="icon-btn icon-btn--ink sheet__close" id="helpClose" type="button" aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+        <span class="eyebrow eyebrow--ink"><span class="eyebrow__dot"></span>Как играть</span>
+        <h2 id="helpTitle">Всё просто: котов — в коробку!</h2>
+        <p class="help__lead">Каждый кот — это фигурка из клеточек. Вместе они должны полностью заполнить коробку, без дырок и наложений. Все коты разные: и по форме, и по характеру!</p>
+        <div class="help-grid">
+          <div class="help-card">
+            <span class="help-card__num">1</span>
+            <h3>Возьми кота</h3>
+            <p>Кликни по карточке внизу или просто перетащи кота в коробку. Можно взять и того, кто уже сидит внутри.</p>
+          </div>
+          <div class="help-card">
+            <span class="help-card__num">2</span>
+            <h3>Поверни</h3>
+            <p>Нажимай <kbd>R</kbd>, крути колесо мыши, кликай по выбранной карточке или жми «Повернуть». На телефоне — кнопка с круговой стрелкой.</p>
+          </div>
+          <div class="help-card">
+            <span class="help-card__num">3</span>
+            <h3>Поставь в коробку</h3>
+            <p>Зелёные клетки — можно ставить, красные — место занято. Кликни по клетке или отпусти кота там, где он помещается.</p>
+          </div>
+          <div class="help-card">
+            <span class="help-card__num">4</span>
+            <h3>Собери всех</h3>
+            <p>Когда все коты окажутся в коробке, уровень пройден. Без подсказок — три звезды! Ошибиться не страшно: <kbd>Z</kbd> отменяет ход.</p>
+          </div>
+        </div>
+        <div class="help__keys">
+          <span><kbd>R</kbd> или <kbd>колесо</kbd> — повернуть</span>
+          <span><kbd>Z</kbd> — отменить</span>
+          <span><kbd>H</kbd> — подсказка</span>
+          <span><kbd>Esc</kbd> — вернуть кота на место</span>
+        </div>
+        <div class="help__actions">
+          <button class="btn btn--primary btn--xl" id="helpOk" type="button">Понятно, мур!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================= ПОБЕДА ========================= -->
+    <div id="overlayWin" class="overlay overlay--win hidden" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-card">
+        <div class="win-card__ribbon" id="winRibbon">Уровень 1 пройден</div>
+        <div class="win-card__badge"><svg class="ico"><use href="#i-paw"/></svg></div>
+        <h2 id="winTitle">Мур-р-р! Все коты в коробке!</h2>
+        <p class="win-card__sub" id="winSub">Отличная работа! Котята довольны и уже мурчат.</p>
+        <div class="win-stars" id="winStars" aria-label="Награда"></div>
+        <div class="win-stats">
+          <div class="win-stat"><svg class="ico"><use href="#i-clock"/></svg><span>Время</span><b id="winTime">00:00</b></div>
+          <div class="win-stat"><svg class="ico"><use href="#i-moves"/></svg><span>Ходов</span><b id="winMoves">0</b></div>
+          <div class="win-stat"><svg class="ico"><use href="#i-bulb"/></svg><span>Подсказок</span><b id="winHints">0</b></div>
+        </div>
+        <div class="win-note" id="winNote"></div>
+        <div class="win-actions">
+          <button class="btn btn--primary btn--xl" id="winNext" type="button"><span>Следующий уровень</span><svg class="ico"><use href="#i-arrow-right"/></svg></button>
+          <button class="btn btn--soft" id="winReplay" type="button"><svg class="ico"><use href="#i-undo"/></svg><span>Ещё раз</span></button>
+          <button class="btn btn--soft" id="winLevels" type="button"><svg class="ico"><use href="#i-grid"/></svg><span>К уровням</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+    <div id="loading" class="loading">
+      <div class="loading__mark"><svg class="ico"><use href="#i-paw"/></svg></div>
+      <div class="loading__title">КотоКоробка</div>
+      <div class="loading__sub">Усаживаем котов по коробкам…</div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/shaders.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/cats-data.js"></script>
+  <script src="js/sculpt.js"></script>
+  <script src="js/cats.js"></script>
+  <script src="js/world-art.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

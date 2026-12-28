@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -12 656 339" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="butter" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec9"/></linearGradient>
+  <linearGradient id="mango" x2="0" y2="1"><stop stop-color="#ffdb58"/><stop offset=".48" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff8225"/></linearGradient>
+  <g id="top"><g transform="translate(128 51) scale(1.226)"><path transform="translate(0 10) rotate(-7 38 45)" d="M13 12V78 M64 12L14 50 M33 37L66 79"/>
+<path transform="translate(84 0) rotate(-2 38 45)" d="M38 11C3 10 3 80 37 80C76 80 76 11 38 11Z"/>
+<path transform="translate(168 -1) rotate(2 38 45)" d="M8 13Q37 10 65 13 M37 14V79"/>
+<path transform="translate(252 8) rotate(7 38 45)" d="M38 11C3 10 3 80 37 80C76 80 76 11 38 11Z"/></g></g>
+  <g id="bottom"><g transform="translate(38 180) scale(1)"><path transform="translate(0 13) rotate(-6 38 45)" d="M13 12V78 M64 12L14 50 M33 37L66 79"/>
+<path transform="translate(84 5) rotate(-4 38 45)" d="M38 11C3 10 3 80 37 80C76 80 76 11 38 11Z"/>
+<path transform="translate(168 0) rotate(-3 38 45)" d="M14 79V14Q70 2 64 35Q61 56 14 51"/>
+<path transform="translate(252 -1) rotate(0 38 45)" d="M38 11C3 10 3 80 37 80C76 80 76 11 38 11Z"/>
+<path transform="translate(336 0) rotate(2 38 45)" d="M59 12H14V77Q71 88 65 58Q62 37 14 45"/>
+<path transform="translate(420 5) rotate(5 38 45)" d="M13 12V78 M64 12L14 50 M33 37L66 79"/>
+<path transform="translate(504 13) rotate(7 38 45)" d="M5 79L33 12Q38 2 43 12L72 79 M19 65L57 65"/></g></g>
+  <path id="ear" d="M127 77Q117 17 131 18Q146 18 187 55Z"/>
+  <g id="ears"><use xlink:href="#ear"/><use xlink:href="#ear" transform="translate(655 0) scale(-1 1)"/></g>
+  <g id="type"><use xlink:href="#ears" fill="#502721"/><use xlink:href="#top"/><use xlink:href="#bottom"/></g>
+  <path id="shine" d="M0-21Q3-4 16 0Q3 3 0 21Q-3 3-16 0Q-3-4 0-21" fill="#ffe481" stroke="#fffbd4" stroke-width="3"/>
+  <g id="whiskers" stroke="#fff5d2" stroke-width="9"><path d="M60 93L91 107M46 129L86 128M72 161L94 150"/></g>
+ </defs>
+ <use xlink:href="#whiskers"/><use xlink:href="#whiskers" transform="translate(656 0) scale(-1 1)"/>
+ <use xlink:href="#type" y="10" stroke="#4b221c" stroke-width="51"/>
+ <use xlink:href="#type" stroke="#54281f" stroke-width="52"/>
+ <use xlink:href="#ears" stroke="#ffebbe" fill="#ffebbe" stroke-width="18"/>
+ <use xlink:href="#ears" stroke="#ff9880" fill="#ff9880" stroke-width="2"/>
+ <use xlink:href="#top" stroke="#57261d" stroke-width="45"/>
+ <use xlink:href="#top" y="6" stroke="#de9252" stroke-width="31"/>
+ <use xlink:href="#top" stroke="#fff4da" stroke-width="31"/>
+ <use xlink:href="#bottom" stroke="#54281f" stroke-width="44"/>
+ <use xlink:href="#bottom" y="6" stroke="#c2521f" stroke-width="29"/>
+ <use xlink:href="#bottom" stroke="#ffe385" stroke-width="28"/>
+ <use xlink:href="#bottom" y="2" stroke="url(#mango)" stroke-width="27"/>
+ <path d="M43 216l1 15 M141 202q7-8 15-7 M224 195l9-1M314 196q8-7 14-6 M389 186h19 M468 199v10 M571 212l5-9" stroke="#fff8c8" stroke-width="5"/>
+ <use xlink:href="#shine" transform="translate(97 45) scale(.7)"/><use xlink:href="#shine" transform="translate(566 55) scale(.94)"/>
+ <use xlink:href="#shine" transform="translate(590 29) scale(.39)"/>
+</svg>
